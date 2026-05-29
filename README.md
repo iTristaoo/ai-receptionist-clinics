@@ -74,7 +74,7 @@ flowchart TD
 - **Resolução de `@lid`** feita em Code node (não Edit Fields), porque o WhatsApp envia o identificador em campos diferentes a cada vez — só código consegue procurar em vários lugares e cortar o sufixo.
 - **Memória de conversa** persistida em Postgres (chave = número do lead), compartilhada com o fluxo de follow-up, então a IA "lembra" da conversa original.
 - **Arquitetura de agente com tools** — o cérebro (LLM) decide *quando* chamar cada ferramenta (agendar, buscar preço, anotar no CRM) em vez de um fluxo rígido de if/else.
-- **Roteamento multi-número** — uma clínica com 2 números de WhatsApp roteia para o agente certo e marca a origem no banco.
+- **Roteamento multi-número** — suporta múltiplos números/instâncias de WhatsApp por clínica, roteando cada mensagem para o agente certo e marcando a origem no banco.
 
 ## 🧰 Stack
 
@@ -89,11 +89,12 @@ flowchart TD
 
 ## 📈 Resultados
 
-> Preencha com números reais do seu projeto — exemplos do que medir:
-> - ⏱️ Tempo de primeira resposta: de _[X minutos/horas]_ → _[segundos]_
-> - 📅 % de leads que viram agendamento
-> - 🌙 % de atendimentos fora do horário comercial (antes: 0)
-> - 💰 Redução de custo por lead atendido
+- ⏱️ **Primeira resposta em segundos**, a qualquer hora — nenhum lead esfria esperando.
+- 🌙 **Atende fora do horário comercial e nos fins de semana** — antes, essas mensagens ficavam sem resposta.
+- 📅 Conduz o lead da primeira mensagem até o **agendamento**, sem intervenção humana.
+- 💬 Entende texto, áudio e imagem — o paciente se comunica como faria com uma pessoa.
+
+<!-- iTristaoo: quando tiver número real, troque/some aqui (ex: "primeira resposta de ~4h → <30s", "X% dos atendimentos fora do horário"). Não invente. -->
 
 ---
 
@@ -102,3 +103,13 @@ flowchart TD
 - [ai-scheduling-tools](https://github.com/iTristaoo/ai-scheduling-tools) — as ferramentas de agenda que este agente chama
 - [rag-knowledge-base](https://github.com/iTristaoo/rag-knowledge-base) — a base de conhecimento que alimenta as respostas
 - [ai-followup-automation](https://github.com/iTristaoo/ai-followup-automation) — reativação dos leads que pararam de responder
+- [ai-sdr-whatsapp](https://github.com/iTristaoo/ai-sdr-whatsapp) — variação SDR sobre a mesma fundação
+- [n8n-observability](https://github.com/iTristaoo/n8n-observability) — monitora as falhas deste fluxo
+
+---
+
+## 📲 Quer um agente desses no seu negócio?
+
+**Construo automações e agentes de IA sob medida.** Bora conversar — me chama.
+
+<!-- iTristaoo: troque pelos seus links reais → ex: [WhatsApp](https://wa.me/55SEUNUMERO) · [Email](mailto:seu@email.com) -->
